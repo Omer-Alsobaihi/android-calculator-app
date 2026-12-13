@@ -29,14 +29,15 @@ class MainActivity : AppCompatActivity() {
         )
 
         numberButtons.forEach { buttonId ->
-            findViewById<Button>(buttonId).setOnClickListener {
-                val text = it.text.toString()
+            val button = findViewById<Button>(buttonId)
+            button.setOnClickListener {
+                val text = button.text.toString()
                 appendNumber(text)
             }
         }
 
         // أزرار العمليات
-        findViewById<Button>(R.id.btnAdd).setOnClickListener { setOperator("+") }
+        findViewById<Button>(R.id.btnPlus).setOnClickListener { setOperator("+") }
         findViewById<Button>(R.id.btnSubtract).setOnClickListener { setOperator("-") }
         findViewById<Button>(R.id.btnMultiply).setOnClickListener { setOperator("×") }
         findViewById<Button>(R.id.btnDivide).setOnClickListener { setOperator("÷") }
